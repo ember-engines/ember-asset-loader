@@ -1,6 +1,7 @@
 /* global __eaiEngineLookup */
 import RSVP from 'rsvp';
-import Ember from 'ember';
+import { assert } from '@ember/debug';
+import Service from '@ember/service';
 import AssetLoadError from '../errors/asset-load';
 import BundleLoadError from '../errors/bundle-load';
 import JsLoader from '../loaders/js';
@@ -23,10 +24,7 @@ function reduceManifestBundles(input, manifest) {
 
   // Merge the bundles together, checking for collisions
   return Object.keys(manifest.bundles).reduce((output, bundle) => {
-    Ember.assert(
-      `The bundle "${bundle}" already exists.`,
-      !output.bundles[bundle]
-    );
+    assert(`The bundle "${bundle}" already exists.`, !output.bundles[bundle]);
     output.bundles[bundle] = manifest.bundles[bundle];
     return output;
   }, input);
@@ -37,7 +35,11 @@ function reduceManifestBundles(input, manifest) {
  *
  * @class AssetLoader
  */
-export default Ember.Service.extend({
+// Importing `Service` directly (rather than reaching through the `ember` barrel)
+// makes `ember/no-classic-classes` visible here. Converting this service to a
+// native class is out of scope for removing the barrel import.
+// eslint-disable-next-line ember/no-classic-classes
+export default Service.extend({
   /**
    * Setup the caches for the service to use when loading assets.
    *
@@ -194,7 +196,7 @@ export default Ember.Service.extend({
   getManifest() {
     const manifest = this.__manifest;
 
-    Ember.assert(
+    assert(
       'No asset manifest found. Ensure you call pushManifest before attempting to use the AssetLoader.',
       manifest
     );
@@ -259,14 +261,14 @@ export default Ember.Service.extend({
 
     const bundles = manifest.bundles;
 
-    Ember.assert(
+    assert(
       'Asset manifest does not list any available bundles.',
       Object.keys(bundles).length
     );
 
     const bundle = bundles[name];
 
-    Ember.assert(
+    assert(
       `No bundle with name "${name}" exists in the asset manifest.`,
       bundle
     );
@@ -285,7 +287,7 @@ export default Ember.Service.extend({
   _getAssetLoader(type) {
     const loader = this.__assetLoaders[type];
 
-    Ember.assert(`No loader for assets of type "${type}" defined.`, loader);
+    assert(`No loader for assets of type "${type}" defined.`, loader);
 
     return loader;
   },

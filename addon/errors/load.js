@@ -2,8 +2,9 @@
  * A simple Error type to represent an error that occured while loading a
  * resource.
  *
- * The hack to make stack and instanceof Error work is from
- * https://stackoverflow.com/questions/1382107/whats-a-good-way-to-extend-error-in-javascript
+ * Implemented as a function constructor rather than `class ... extends Error`
+ * because this addon still transpiles to ES5, where Babel cannot reliably
+ * subclass native Error.
  *
  * @class LoadError
  * @extends Error
@@ -31,7 +32,17 @@ export default function LoadError(message, assetLoader) {
   this.loader = assetLoader;
   this.stack = captureErrorForStack().stack;
 }
-LoadError.prototype = new Error();
+// Must be `Object.create(Error.prototype)`, not `new Error()`. V8 defines `stack`
+// as an accessor on each Error *instance* (`Error.prototype` has no `stack` at
+// all), so using an instance as the prototype makes every `this.stack = ...`
+// assignment hit that inherited setter instead of creating an own property —
+// leaving `error.stack` undefined, and shared across all instances.
+LoadError.prototype = Object.create(Error.prototype);
+Object.defineProperty(LoadError.prototype, 'constructor', {
+  value: LoadError,
+  writable: true,
+  configurable: true,
+});
 
 /**
  * An abstract hook to define in a sub-class that specifies how to retry

@@ -1,0 +1,26 @@
+{
+  "solution": {
+    "ember-asset-loader": {
+      "impact": "major",
+      "oldVersion": "1.0.0",
+      "newVersion": "2.0.0",
+      "tagName": "latest",
+      "constraints": [
+        {
+          "impact": "major",
+          "reason": "Appears in changelog section :boom: Breaking Change"
+        },
+        {
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
+        }
+      ],
+      "pkgJSONPath": "./package.json"
+    }
+  },
+  "description": "## Release (2026-12-07)\n\n* ember-asset-loader 2.0.0 (major)\n\n#### :boom: Breaking Change\n* `ember-asset-loader`\n  * [#157](https://github.com/ember-engines/ember-asset-loader/pull/157) Modernize the toolchain ([@aklkv](https://github.com/aklkv))\n\n#### :rocket: Enhancement\n* `ember-asset-loader`\n  * [#156](https://github.com/ember-engines/ember-asset-loader/pull/156) fix: Remove `import Ember from 'ember'` ([@aklkv](https://github.com/aklkv))\n\n#### :house: Internal\n* `ember-asset-loader`\n  * [#158](https://github.com/ember-engines/ember-asset-loader/pull/158) Setup release-plan ([@NullVoxPopuli](https://github.com/NullVoxPopuli))\n  * [#140](https://github.com/ember-engines/ember-asset-loader/pull/140) Introduce `ember-template-lint` per latest addon blueprint ([@SergeAstapov](https://github.com/SergeAstapov))\n  * [#139](https://github.com/ember-engines/ember-asset-loader/pull/139) Introduce `eslint-plugin-qunit` per latest addon blueprint ([@SergeAstapov](https://github.com/SergeAstapov))\n  * [#138](https://github.com/ember-engines/ember-asset-loader/pull/138) Introduce prettier per latest addon blueprint ([@SergeAstapov](https://github.com/SergeAstapov))\n  * [#137](https://github.com/ember-engines/ember-asset-loader/pull/137) replace ember-cli-qunit with ember-qunit ([@SergeAstapov](https://github.com/SergeAstapov))\n  * [#135](https://github.com/ember-engines/ember-asset-loader/pull/135) replace ember-cli-eslint with eslint ([@SergeAstapov](https://github.com/SergeAstapov))\n  * [#128](https://github.com/ember-engines/ember-asset-loader/pull/128) Switch CI from Travis to GitHub Actions ([@SergeAstapov](https://github.com/SergeAstapov))\n\n#### Committers: 3\n- Alexey Kulakov ([@aklkv](https://github.com/aklkv))\n- Sergey Astapov ([@SergeAstapov](https://github.com/SergeAstapov))\n- [@NullVoxPopuli](https://github.com/NullVoxPopuli)\n"
+}

@@ -5,6 +5,8 @@ var assert = require('assert');
 var walk = require('walk-sync');
 var fs = require('fs-extra');
 
+var Project = require('ember-cli/lib/models/project');
+
 var ManifestGenerator = require('../lib/manifest-generator');
 var metaHandler = require('../lib/meta-handler');
 
@@ -32,7 +34,10 @@ describe('manifest-generator', function () {
       },
     });
 
-    return new Addon();
+    // Current ember-cli needs a project to instantiate the addon's own addons
+    var project = Project.closestSync(process.cwd());
+
+    return new Addon(project, project);
   }
 
   let input;

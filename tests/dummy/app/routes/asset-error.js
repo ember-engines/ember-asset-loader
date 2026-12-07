@@ -1,13 +1,12 @@
-import Ember from 'ember';
+import Route from '@ember/routing/route';
+import { getOwner } from '@ember/application';
 
-export default Ember.Route.extend({
-  assetLoader: Ember.inject.service(),
-
+export default class AssetErrorRoute extends Route {
   beforeModel() {
-    this.get('assetLoader')
-      .loadAsset({ uri: 'foo.js', type: 'js' })
-      .catch(() => {});
+    const assetLoader = getOwner(this).lookup('service:asset-loader');
 
-    return this._super(...arguments);
-  },
-});
+    assetLoader.loadAsset({ uri: 'foo.js', type: 'js' }).catch(() => {});
+
+    return super.beforeModel(...arguments);
+  }
+}

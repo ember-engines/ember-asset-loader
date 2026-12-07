@@ -55,12 +55,6 @@ module.exports = {
       extends: ['plugin:node/recommended'],
       rules: {
         'ember/avoid-leaking-state-in-ember-objects': 'off',
-        'node/no-extraneous-require': [
-          'error',
-          {
-            allowModules: ['ember-source-channel-url'],
-          },
-        ],
         'node/no-unpublished-require': [
           'error',
           {

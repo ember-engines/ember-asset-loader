@@ -175,21 +175,18 @@ to help catch mutated global state._
 
 * `git clone https://github.com/ember-engines/ember-asset-loader`
 * `cd ember-asset-loader`
-* `npm install`
-* `bower install`
+* `pnpm install`
 
 ## Running
 
-* `ember serve`
+* `pnpm start`
 * Visit the tests at [http://localhost:4200/tests](http://localhost:4200/tests).
 
 ## Running Tests
 
-One of three options:
-
-* `npm test` (Runs `ember try:each` to test your addon against multiple Ember versions)
-* `ember test`
-* `ember test --server`
+* `pnpm test` (Runs the browser and node tests)
+* `pnpm test:ember --server`
+* `pnpm ember try:one <scenario>` (Runs the browser tests against one of the Ember versions in `config/ember-try.js`)
 
 ## Building
 
